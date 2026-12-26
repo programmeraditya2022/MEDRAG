@@ -39,3 +39,16 @@ __all__.append("MedicineVerification")
 
 from app.models.profile import OriginalImage, MedicationProfile, ProfileRevision
 __all__.extend(["OriginalImage", "MedicationProfile", "ProfileRevision"])
+
+
+from app.models.reminder import (
+    MedicationSchedule,
+    MedicationEvent,
+    MedicationRefill,
+)
+
+__all__.extend([
+    "MedicationSchedule",
+    "MedicationEvent",
+    "MedicationRefill",
+])
