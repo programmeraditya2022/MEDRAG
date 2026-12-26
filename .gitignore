@@ -1,0 +1,95 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Python environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.cache/
+.vite/
+
+# Medical and evaluation data
+data/
+uploads/
+storage/
+media/
+evaluation_results/
+reports/
+datasets/
+patient_data/
+prescriptions/
+scans/
+
+# Images and documents
+Backend/**/*.png
+Backend/**/*.jpg
+Backend/**/*.jpeg
+Backend/**/*.webp
+Backend/**/*.pdf
+Backend/**/*.tiff
+
+# AI models
+models_cache/
+*.onnx
+*.pt
+*.pth
+*.gguf
+*.safetensors
+*.pdmodel
+*.pdiparams
+*.pkl
+*.joblib
+
+# Database and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+backups/
+*.sql.gz
+
+# Archives
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Logs
+*.log
+logs/
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Internal project context
+MEDRAG_HANDOFF.txt
+MEDRAG_HANDOFF.*

@@ -1,0 +1,46 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Testing cache
+.pytest_cache/
+
+# Sensitive medical data
+uploads/
+patient_data/
+
+# Logs
+*.log
+
+# Model files
+*.gguf
+*.safetensors
+*.pth
+
+# Vector indexes
+*.faiss
+
+# Local prescription images and OCR outputs
+data/test_images/*
+!data/test_images/.gitkeep
+
+# Local model caches
+.paddleocr/
+.paddlex/
+models_cache/
+
+# Sensitive medical data
+prescription_uploads/
+ocr_outputs/
