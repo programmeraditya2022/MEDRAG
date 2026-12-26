@@ -139,3 +139,8 @@ app.include_router(verification_router)
 
 from app.api.profiles import router as profiles_router
 app.include_router(profiles_router)
+
+
+from app.api.reminders import router as reminders_router
+
+app.include_router(reminders_router)
