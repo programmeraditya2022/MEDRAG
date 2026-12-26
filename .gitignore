@@ -93,3 +93,7 @@ desktop.ini
 # Internal project context
 MEDRAG_HANDOFF.txt
 MEDRAG_HANDOFF.*
+
+# Local source backups
+*_backup.txt
+*.bak
