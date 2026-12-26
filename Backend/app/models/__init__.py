@@ -52,3 +52,8 @@ __all__.extend([
     "MedicationEvent",
     "MedicationRefill",
 ])
+
+
+from app.models.knowledge import KnowledgeSource, KnowledgeChunk
+
+__all__.extend(["KnowledgeSource", "KnowledgeChunk"])
