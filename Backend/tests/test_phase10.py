@@ -105,7 +105,7 @@ def test_date_range():
 
 @pytest.fixture
 def setup_schedule(lab):
-    if settings.DB_NAME != "medrag_phase10_test":
+    if settings.DB_NAME not in {"medrag_phase10_test", "medrag_phase11_test"}:
         pytest.skip("Requires Phase 10 test database")
 
     client, conn = lab

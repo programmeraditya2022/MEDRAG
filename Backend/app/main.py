@@ -144,3 +144,8 @@ app.include_router(profiles_router)
 from app.api.reminders import router as reminders_router
 
 app.include_router(reminders_router)
+
+
+from app.api.knowledge import router as knowledge_router
+
+app.include_router(knowledge_router)

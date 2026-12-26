@@ -63,7 +63,7 @@ def test_timing(timing):
 
 @pytest.fixture
 def lab(monkeypatch):
-    if settings.DB_NAME not in {"medrag_phase9_test", "medrag_phase10_test"}:
+    if settings.DB_NAME not in {"medrag_phase9_test", "medrag_phase10_test", "medrag_phase11_test"}:
         pytest.skip("Requires medrag_phase9_test")
 
     assert settings.APP_ENV == "development"
