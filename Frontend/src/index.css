@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-deep-teal: #0F766E;
+    --color-medrag-teal: #14B8A6;
+    --color-light-teal: #CCFBF1;
+    --color-ai-indigo: #6366F1;
+    --color-ai-light: #EEF2FF;
+    --color-neutral-bg: #F7FAFC;
+    --color-secondary-surface: #F0FDFA;
+    --color-border: #E2E8F0;
+    --color-primary-text: #0F172A;
+    --color-secondary-text: #475569;
+    --color-muted-text: #64748B;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px; /* Accessible 16px baseline */
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Support elderly high-contrast / large-text preferences */
+  html.elderly-large-text {
+    font-size: 18px;
+  }
+
+  html.elderly-high-contrast {
+    filter: contrast(115%);
+  }
+
+  body {
+    @apply m-0 p-0 overflow-x-hidden bg-[#F7FAFC] text-[#0F172A] dark:bg-[#07111F] dark:text-[#F8FAFC];
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Reusable MEDRAG Card Utility */
+.medrag-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .medrag-card {
+  background-color: #0B1728;
+  border-color: #1E3348;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.medrag-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .medrag-card-hover:hover {
+  border-color: #2DD4BF;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Reusable MEDRAG Gradient */
+.bg-medrag-gradient {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 45%, #6366F1 100%);
+}
+
+.text-medrag-gradient {
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 45%, #6366F1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-medrag-gradient {
+  background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 45%, #818CF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle AI glow around MEDRAG AI elements */
+.medrag-ai-ring {
+  position: relative;
+}
+
+.medrag-ai-ring::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0F766E, #14B8A6, #6366F1);
+  opacity: 0.35;
+  filter: blur(4px);
+  z-index: -1;
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1E3348;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #2DD4BF;
+}
