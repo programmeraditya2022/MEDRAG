@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "key": "who-medication-safety",
+      "publisher": "WHO",
+      "title": "5 Moments for Medication Safety",
+      "url": "https://qualityhealthservices.who.int/quality-toolkit/qt-catalog-item/5-moments-for-medication-safety",
+      "accessed_on": "2026-12-27",
+      "passages": [
+        {
+          "key": "starting-medicine",
+          "language": "en",
+          "topic": "medication_safety",
+          "text": "When starting a medicine, patients can ask their healthcare professional about its purpose, expected benefits and possible unwanted effects."
+        },
+        {
+          "key": "starting-medicine-hi",
+          "language": "hi",
+          "topic": "medication_safety",
+          "text": "नई दवा शुरू करते समय रोगी स्वास्थ्य विशेषज्ञ से उसके उद्देश्य, अपेक्षित लाभ और संभावित दुष्प्रभावों के बारे में पूछ सकते हैं।"
+        },
+        {
+          "key": "medicine-review",
+          "language": "en",
+          "topic": "medication_review",
+          "text": "Medication review involves discussing existing medicines with a healthcare professional and checking whether the current treatment is still appropriate."
+        },
+        {
+          "key": "medicine-review-hi",
+          "language": "hi",
+          "topic": "medication_review",
+          "text": "दवाओं की समीक्षा में स्वास्थ्य विशेषज्ञ से वर्तमान दवाओं और उपचार की आवश्यकता पर चर्चा की जाती है।"
+        }
+      ]
+    },
+    {
+      "key": "fda-medication-list",
+      "publisher": "FDA",
+      "title": "Create and Keep a Medication List for Your Health",
+      "url": "https://www.fda.gov/consumers/consumer-updates/create-and-keep-medication-list-your-health",
+      "accessed_on": "2026-12-27",
+      "passages": [
+        {
+          "key": "medicine-list",
+          "language": "en",
+          "topic": "medication_list",
+          "text": "A current medication list can record prescription medicines, nonprescription products, vitamins and supplements for discussion with healthcare professionals."
+        },
+        {
+          "key": "medicine-list-hi",
+          "language": "hi",
+          "topic": "medication_list",
+          "text": "दवाओं की सूची में डॉक्टर द्वारा लिखी गई दवाएं, बिना पर्चे की दवाएं, विटामिन और सप्लीमेंट दर्ज किए जा सकते हैं।"
+        },
+        {
+          "key": "allergy-list",
+          "language": "en",
+          "topic": "allergies",
+          "text": "Recording known allergies and existing health conditions alongside medication information can help healthcare professionals review a patient's treatment."
+        },
+        {
+          "key": "allergy-list-hi",
+          "language": "hi",
+          "topic": "allergies",
+          "text": "दवाओं की जानकारी के साथ ज्ञात एलर्जी और मौजूदा स्वास्थ्य समस्याओं का विवरण रखना उपचार की समीक्षा में सहायक हो सकता है।"
+        }
+      ]
+    },
+    {
+      "key": "nhs-paracetamol",
+      "publisher": "NHS",
+      "title": "Paracetamol for adults",
+      "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+      "accessed_on": "2026-12-27",
+      "passages": [
+        {
+          "key": "paracetamol-purpose",
+          "language": "en",
+          "topic": "paracetamol",
+          "text": "Paracetamol is a medicine used in adults for pain relief and reduction of fever. Product-specific instructions require separate verification."
+        },
+        {
+          "key": "paracetamol-purpose-hi",
+          "language": "hi",
+          "topic": "paracetamol",
+          "text": "पैरासिटामोल का उपयोग वयस्कों में दर्द और बुखार कम करने के लिए किया जाता है। उत्पाद से संबंधित निर्देशों की अलग से पुष्टि आवश्यक है।"
+        }
+      ]
+    },
+    {
+      "key": "nhs-cetirizine",
+      "publisher": "NHS",
+      "title": "Cetirizine",
+      "url": "https://www.nhs.uk/medicines/cetirizine/",
+      "accessed_on": "2026-12-27",
+      "passages": [
+        {
+          "key": "cetirizine-purpose",
+          "language": "en",
+          "topic": "cetirizine",
+          "text": "Cetirizine is an antihistamine used for allergy symptoms, including sneezing, itchy eyes and some allergic skin conditions."
+        },
+        {
+          "key": "cetirizine-purpose-hi",
+          "language": "hi",
+          "topic": "cetirizine",
+          "text": "सेटिरिज़िन एक एंटीहिस्टामिन दवा है जिसका उपयोग छींक, आंखों में खुजली और कुछ एलर्जी संबंधी त्वचा समस्याओं के लिए किया जाता है।"
+        }
+      ]
+    }
+  ]
+}
