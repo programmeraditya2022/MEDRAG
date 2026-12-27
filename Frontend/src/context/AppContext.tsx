@@ -298,7 +298,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const snoozeReminder = (id: string, minutes: number = 15) => {
     setReminders(prev => prev.map(r => r.id === id ? { ...r, status: 'Snoozed' } : r));
-    showToast('Reminder Snoozed', `We will remind you again in ${minutes} minutes.`, 'info');
+    showToast('Reminder Snoozed', `Demo snooze: ${minutes} minutes. No alert will be sent.`, 'info');
   };
 
   const skipReminder = (id: string) => {

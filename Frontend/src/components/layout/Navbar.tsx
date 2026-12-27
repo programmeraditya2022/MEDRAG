@@ -52,11 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
           <Menu className="w-5 h-5" strokeWidth={1.85} />
         </button>
 
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F0FDFA] dark:bg-[#102238] border border-[#CCFBF1] dark:border-[#1E3348] text-xs text-[#0F766E] dark:text-[#2DD4BF]">
-          <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
-          <span className="font-semibold">Elderly Care Mode:</span>
-          <span>{patient.name} (Prayagraj)</span>
-        </div>
+        <div className="mr-sample">Demo workspace</div>
       </div>
 
       {/* Right Actions */}
@@ -67,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
           className="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-semibold shadow-subtle active:scale-[0.98] transition-all duration-200"
         >
           <Bot className="w-4 h-4" strokeWidth={1.85} />
-          <span>Ask MEDRAG AI</span>
+          <span>Ask Medrag</span>
         </button>
 
         {/* Emergency Quick SOS Button */}
@@ -77,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
           title="Emergency Help & Contacts"
         >
           <AlertTriangle className="w-4 h-4 text-[#DC2626] dark:text-[#F87171]" strokeWidth={2} />
-          <span className="hidden sm:inline">Emergency SOS</span>
+          <span className="hidden sm:inline">Emergency</span>
         </button>
 
         {/* Language Selector Dropdown */}

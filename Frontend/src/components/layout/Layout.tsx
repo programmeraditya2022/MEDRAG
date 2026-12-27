@@ -15,7 +15,7 @@ export const Layout: React.FC = () => {
       <ToastContainer />
 
       {/* Global Medical Safety Banner */}
-      <MedicalSafetyBanner />
+      
 
       <div className="flex flex-1 relative">
         {/* Sidebar */}
@@ -23,6 +23,7 @@ export const Layout: React.FC = () => {
 
         {/* Content Wrapper */}
         <div className="flex-1 flex flex-col min-w-0 lg:pl-72 transition-all duration-200">
+          <MedicalSafetyBanner />
           <Navbar onToggleSidebar={() => setSidebarOpen(prev => !prev)} />
 
           {/* Main Page Content */}

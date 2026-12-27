@@ -33,11 +33,12 @@ export const AssistantPage: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const box = messagesEndRef.current?.parentElement;
+    if (box) box.scrollTop = box.scrollHeight;
   };
 
   useEffect(() => {
-    scrollToBottom();
+    if (chatMessages.length > 1 || isTyping) scrollToBottom();
   }, [chatMessages, isTyping]);
 
   const handleSend = (e?: React.FormEvent) => {
@@ -104,7 +105,7 @@ export const AssistantPage: React.FC = () => {
   const languages: SupportedLanguage[] = ['English', 'Hindi', 'Marathi', 'Bengali', 'Tamil', 'Telugu'];
 
   return (
-    <div className="h-[calc(100vh-140px)] flex flex-col rounded-3xl bg-white dark:bg-[#0B1728] border border-[#E2E8F0] dark:border-[#1E3348] shadow-xl overflow-hidden text-left animate-fade-up">
+    <div className="h-[calc(100dvh-186px)] min-h-[530px] flex flex-col rounded-3xl bg-white dark:bg-[#0B1728] border border-[#E2E8F0] dark:border-[#1E3348] shadow-xl overflow-hidden text-left animate-fade-up">
       
       {/* 1. TOP HEADER WITH MEDRAG AI BRANDING */}
       <div className="p-4 sm:p-5 border-b border-[#E2E8F0] dark:border-[#1E3348] bg-[#F7FAFC]/80 dark:bg-[#0B1728]/80 backdrop-blur-md flex flex-wrap items-center justify-between gap-4 shrink-0">
@@ -118,14 +119,14 @@ export const AssistantPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                MEDRAG AI Assistant
+                Ask Medrag
               </h2>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EEF2FF] text-[#6366F1] dark:bg-[#6366F1]/20 dark:text-[#818CF8] border border-[#6366F1]/30">
-                Evidence-Grounded RAG
+                Demo responses
               </span>
             </div>
             <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]">
-              Personalized for {patient.name} • Clinical Schedule & Safety Assistant
+              Sample conversation for {patient.name}
             </p>
           </div>
         </div>
@@ -166,8 +167,8 @@ export const AssistantPage: React.FC = () => {
         <div className="p-3.5 rounded-2xl bg-[#F0FDFA] dark:bg-[#102238]/60 border border-[#CCFBF1] dark:border-[#1E3348] text-xs text-[#475569] dark:text-[#CBD5E1] flex items-start gap-2.5">
           <ShieldAlert className="w-4 h-4 text-[#0F766E] dark:text-[#2DD4BF] shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#0F172A] dark:text-[#F8FAFC] font-semibold">Evidence Grounded Mode: </strong>
-            Responses are derived strictly from Mr. Sharma's active prescription records, verified pill database, and physician instructions.
+            <strong className="text-[#0F172A] dark:text-[#F8FAFC] font-semibold">Demo only. </strong>
+            Sample answers and simulated microphone input. Do not use this preview for medication decisions.
           </div>
         </div>
 
@@ -186,7 +187,7 @@ export const AssistantPage: React.FC = () => {
                   className={`p-4 rounded-3xl text-sm leading-relaxed ${
                     isUser
                       ? 'bg-[#F0FDFA] dark:bg-[#102238] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CCFBF1] dark:border-[#1E3348] rounded-br-none shadow-sm'
-                      : 'bg-[#EEF2FF]/70 dark:bg-[#0B1728] text-[#0F172A] dark:text-[#F8FAFC] rounded-bl-none border border-[#E0E7FF] dark:border-[#1E3348] shadow-sm'
+                      : 'bg-[#F5F5EE] dark:bg-[#0B1728] text-[#0F172A] dark:text-[#F8FAFC] rounded-bl-none border border-[#D9DFD4] dark:border-[#1E3348] shadow-sm'
                   }`}
                 >
                   <p className="whitespace-pre-line">{msg.text}</p>
@@ -239,7 +240,7 @@ export const AssistantPage: React.FC = () => {
         {isTyping && (
           <div className="flex gap-3 mr-auto max-w-xl">
             <AIAssistantAvatar size="sm" active />
-            <div className="p-4 rounded-3xl rounded-bl-none bg-[#EEF2FF]/70 dark:bg-[#102238] border border-[#E0E7FF] dark:border-[#1E3348] flex items-center gap-2 shadow-sm">
+            <div className="p-4 rounded-3xl rounded-bl-none bg-[#F5F5EE] dark:bg-[#102238] border border-[#D9DFD4] dark:border-[#1E3348] flex items-center gap-2 shadow-sm">
               <span className="text-xs text-[#64748B] dark:text-[#CBD5E1] font-medium">MEDRAG AI is synthesizing prescription evidence...</span>
               <div className="flex gap-1">
                 <span className="w-2 h-2 rounded-full bg-[#6366F1] animate-bounce" style={{ animationDelay: '0ms' }} />
@@ -294,8 +295,8 @@ export const AssistantPage: React.FC = () => {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={isListening ? "Listening to your voice..." : "Ask MEDRAG anything about your medications or schedule..."}
-            className="flex-1 px-4 py-3 rounded-2xl border border-[#E2E8F0] dark:border-[#1E3348] bg-[#F7FAFC] dark:bg-[#102238] text-[#0F172A] dark:text-[#F8FAFC] text-sm focus:outline-none focus:ring-2 focus:ring-[#14B8A6] transition-all placeholder:text-[#94A3B8]"
+            placeholder={isListening ? "Listening to your voice..." : "Ask a question…"}
+            aria-label="Ask a question" className="min-w-0 flex-1 px-4 py-3 rounded-2xl border border-[#E2E8F0] dark:border-[#1E3348] bg-[#F7FAFC] dark:bg-[#102238] text-[#0F172A] dark:text-[#F8FAFC] text-sm focus:outline-none focus:ring-2 focus:ring-[#14B8A6] transition-all placeholder:text-[#94A3B8]"
           />
 
           {/* Send Button */}

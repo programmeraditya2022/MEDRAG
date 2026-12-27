@@ -1,3 +1,4 @@
+import { StillLife } from '../../components/layout/StillLife'
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -47,123 +48,21 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-screen bg-[#F7FAFC] dark:bg-[#07111F] flex flex-col md:flex-row text-[#0F172A] dark:text-[#F8FAFC] selection:bg-[#0F766E] selection:text-white">
       <ToastContainer />
 
-      {/* LEFT COLUMN: Visual Brand & Academic/Healthcare Value Showcase */}
-      <div className="md:w-1/2 bg-medrag-gradient text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
-        {/* Abstract Background Shapes */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-[#14B8A6]/20 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10">
-          <div className="inline-block p-2 bg-white/10 rounded-2xl backdrop-blur-md border border-white/20 mb-8">
-            <MedragLogo size="md" />
-          </div>
-
-          <div className="max-w-md">
-            <span className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white inline-block mb-4">
-              Elderly Healthcare Innovation
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
-              Safety, Clarity, & Precision in Every Dose.
-            </h2>
-            <p className="mt-4 text-white/90 text-sm sm:text-base leading-relaxed">
-              MEDRAG bridges clinical prescriptions and daily patient compliance with AI-powered OCR, physical blister verification, and real-time caregiver safety triggers.
-            </p>
-          </div>
-        </div>
-
-        {/* Feature Highlights on Left */}
-        <div className="my-10 space-y-4 relative z-10 max-w-md">
-          {[
-            {
-              title: 'Prescription Understanding',
-              desc: 'Translates doctor handwriting into structured medicine schedules.',
-              icon: Pill
-            },
-            {
-              title: 'Physical Blister Cross-Verification',
-              desc: 'Verifies real medicine strip names against medical databases.',
-              icon: ShieldCheck
-            },
-            {
-              title: 'Grounded Medical RAG Assistant',
-              desc: 'Answers questions in simple language without medical jargon.',
-              icon: Bot
-            }
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-white stroke-[1.75]" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                  <p className="text-xs text-white/80 mt-0.5">{item.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Left Bottom Disclaimer */}
-        <div className="relative z-10 pt-6 border-t border-white/20 text-xs text-white/70 flex items-center justify-between">
-          <span>Prototype Version 1.0 (Demo Mode)</span>
-          <span>Sample Patient: Rajesh Sharma (68)</span>
-        </div>
+      <div className="mr-login md:w-1/2">
+        <a href="/"><MedragLogo/></a>
+        <div><h2>Your daily <em>journal.</em></h2><p>A quiet place to keep track of your medicines.</p></div>
+        <StillLife/>
       </div>
-
       {/* RIGHT COLUMN: Login Form & Demo Entry */}
       <div className="md:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-white dark:bg-[#0B1728]">
         <div className="w-full max-w-md space-y-8 animate-fade-up">
           
           <div className="text-left space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F0FDFA] dark:bg-[#102238] text-[#0F766E] dark:text-[#2DD4BF] border border-[#CCFBF1] dark:border-[#1E3348]">
-              <Sparkles className="w-3.5 h-3.5 text-[#14B8A6]" />
-              <span>Demo Mode — No real credentials required</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-              Sign In to MEDRAG
-            </h1>
-            <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
-              Access the patient medication portal and clinical assistant.
-            </p>
+            <h1 className="mr-welcome">Welcome back</h1>
+            <p>Use the sample profile. Please don’t enter real credentials.</p>
           </div>
-
-          {/* Quick Demo One-Click Access Card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F0FDFA] dark:bg-[#102238]/60 border-2 border-[#CCFBF1] dark:border-[#1E3348] shadow-md space-y-3 text-left">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:text-[#2DD4BF]">
-                Recommended For Evaluators
-              </span>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] dark:bg-[#16A34A]/20 dark:text-[#22c55e] border border-[#16A34A]/30">
-                Preloaded Profile
-              </span>
-            </div>
-
-            <p className="text-xs text-[#475569] dark:text-[#CBD5E1]">
-              One-click entry as sample elderly patient <strong>Rajesh Sharma (68)</strong> with verified prescription records, morning schedule, and low-refill alerts.
-            </p>
-
-            <button
-              type="button"
-              onClick={handleDemoClick}
-              className="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-sm shadow-md shadow-[#0F766E]/20 active:scale-95 transition-all flex items-center justify-center gap-2"
-            >
-              <span>Continue as Demo Patient</span>
-              <ArrowRight className="w-4 h-4 stroke-[2]" />
-            </button>
-          </div>
-
-          <div className="relative flex items-center justify-center">
-            <div className="border-t border-[#E2E8F0] dark:border-[#1E3348] w-full" />
-            <span className="bg-white dark:bg-[#0B1728] px-4 text-xs font-semibold uppercase text-[#94A3B8] tracking-wider absolute">
-              Or Sign In With Credentials
-            </span>
-          </div>
-
+          <button className="mr-action w-full" onClick={handleDemoClick}>Continue as demo patient <ArrowRight/></button>
+          <div className="mr-rule">Or try the sample form</div>
           {/* Standard Form */}
           <form onSubmit={handleLogin} className="space-y-4 text-left">
             <div>

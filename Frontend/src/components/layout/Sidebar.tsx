@@ -44,10 +44,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     },
     {
       to: '/assistant',
-      label: 'AI Assistant',
+      label: 'Assistant',
       icon: Bot,
       isSpecial: true,
-      badge: 'Grounded AI',
+      badge: null,
     },
     {
       to: '/patient',
@@ -63,15 +63,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     },
     {
       to: '/prescription',
-      label: 'Prescription OCR',
+      label: 'Prescriptions',
       icon: FileScan,
-      badge: 'AI Parse',
+      badge: null,
     },
     {
       to: '/verification',
       label: 'Medicine Verification',
       icon: ShieldCheck,
-      badge: 'Research',
+      badge: null,
     },
     {
       to: '/reminders',
@@ -91,32 +91,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       to: '/history',
       label: 'Medication History',
       icon: History,
-      badge: '94% Adhere',
+      badge: null,
     },
     {
       to: '/family',
       label: 'Family Records',
       icon: Users2,
-      badge: '4 members',
+      badge: null,
     },
     {
       to: '/caregiver',
       label: 'Caregiver Support',
       icon: HeartHandshake,
-      badge: 'Active',
+      badge: null,
     },
     {
       to: '/emergency',
       label: 'Emergency Alert',
       icon: AlertTriangle,
       isEmergency: true,
-      badge: 'SOS',
+      badge: null,
     },
     {
       to: '/research',
       label: 'Architecture & RAG',
       icon: Microscope,
-      badge: 'Poster',
+      badge: null,
     },
     {
       to: '/about',
@@ -126,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     },
     {
       to: '/settings',
-      label: 'Settings & A11y',
+      label: 'Accessibility',
       icon: Settings,
       badge: null,
     },
@@ -153,29 +153,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         <div className="h-20 px-6 flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E3348] shrink-0">
           <NavLink to="/dashboard" onClick={onClose} className="focus:outline-none focus:ring-2 focus:ring-[#0F766E] rounded-xl">
             <MedragLogo size="md" />
-          </NavLink>
-        </div>
-
-        {/* AI Quick Callout Card */}
-        <div className="px-4 py-3 shrink-0">
-          <NavLink
-            to="/assistant"
-            onClick={onClose}
-            className="group relative flex items-center gap-3 p-3 rounded-2xl bg-[#F0FDFA] dark:bg-[#102238] border border-[#CCFBF1] dark:border-[#1E3348] hover:border-[#14B8A6] dark:hover:border-[#2DD4BF] transition-all duration-200 shadow-subtle"
-          >
-            <AIAssistantAvatar size="sm" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <span className="text-xs font-bold text-[#0F766E] dark:text-[#2DD4BF]">
-                  MEDRAG AI Active
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
-              </div>
-              <p className="text-[11px] text-[#64748B] dark:text-[#CBD5E1] truncate">
-                Ask about doses & schedule
-              </p>
-            </div>
-            <ChevronRight className="w-4 h-4 text-[#14B8A6] dark:text-[#2DD4BF] transform group-hover:translate-x-0.5 transition-transform duration-200" />
           </NavLink>
         </div>
 

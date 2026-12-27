@@ -4,27 +4,28 @@ import { AppProvider } from './context/AppContext';
 import { Layout } from './components/layout/Layout';
 
 // Pages
-import { LandingPage } from './pages/Landing/LandingPage';
-import { LoginPage } from './pages/Login/LoginPage';
-import { DashboardPage } from './pages/Dashboard/DashboardPage';
-import { AssistantPage } from './pages/Assistant/AssistantPage';
-import { PatientPage } from './pages/Patient/PatientPage';
-import { MedicationsPage } from './pages/Medications/MedicationsPage';
-import { PrescriptionPage } from './pages/Prescription/PrescriptionPage';
-import { VerificationPage } from './pages/Verification/VerificationPage';
-import { RemindersPage } from './pages/Reminders/RemindersPage';
-import { RefillsPage } from './pages/Refills/RefillsPage';
-import { HistoryPage } from './pages/History/HistoryPage';
-import { FamilyPage } from './pages/Family/FamilyPage';
-import { CaregiverPage } from './pages/Caregiver/CaregiverPage';
-import { EmergencyPage } from './pages/Emergency/EmergencyPage';
-import { SettingsPage } from './pages/Settings/SettingsPage';
-import { ResearchPage } from './pages/Research/ResearchPage';
+const LandingPage = React.lazy(() => import('./pages/Landing/LandingPage').then(m => ({default: m.LandingPage})))
+const LoginPage = React.lazy(() => import('./pages/Login/LoginPage').then(m => ({default: m.LoginPage})))
+const DashboardPage = React.lazy(() => import('./pages/Dashboard/DashboardPage').then(m => ({default: m.DashboardPage})))
+const AssistantPage = React.lazy(() => import('./pages/Assistant/AssistantPage').then(m => ({default: m.AssistantPage})))
+const PatientPage = React.lazy(() => import('./pages/Patient/PatientPage').then(m => ({default: m.PatientPage})))
+const MedicationsPage = React.lazy(() => import('./pages/Medications/MedicationsPage').then(m => ({default: m.MedicationsPage})))
+const PrescriptionPage = React.lazy(() => import('./pages/Prescription/PrescriptionPage').then(m => ({default: m.PrescriptionPage})))
+const VerificationPage = React.lazy(() => import('./pages/Verification/VerificationPage').then(m => ({default: m.VerificationPage})))
+const RemindersPage = React.lazy(() => import('./pages/Reminders/RemindersPage').then(m => ({default: m.RemindersPage})))
+const RefillsPage = React.lazy(() => import('./pages/Refills/RefillsPage').then(m => ({default: m.RefillsPage})))
+const HistoryPage = React.lazy(() => import('./pages/History/HistoryPage').then(m => ({default: m.HistoryPage})))
+const FamilyPage = React.lazy(() => import('./pages/Family/FamilyPage').then(m => ({default: m.FamilyPage})))
+const CaregiverPage = React.lazy(() => import('./pages/Caregiver/CaregiverPage').then(m => ({default: m.CaregiverPage})))
+const EmergencyPage = React.lazy(() => import('./pages/Emergency/EmergencyPage').then(m => ({default: m.EmergencyPage})))
+const SettingsPage = React.lazy(() => import('./pages/Settings/SettingsPage').then(m => ({default: m.SettingsPage})))
+const ResearchPage = React.lazy(() => import('./pages/Research/ResearchPage').then(m => ({default: m.ResearchPage})))
 
 export const App: React.FC = () => {
   return (
     <AppProvider>
       <BrowserRouter>
+        <React.Suspense fallback={<p className="p-8" role="status">Opening…</p>}>
         <Routes>
           {/* Public / Landing Routes */}
           <Route path="/" element={<LandingPage />} />
@@ -52,6 +53,7 @@ export const App: React.FC = () => {
           {/* Catch-all fallback */}
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
+        </React.Suspense>
       </BrowserRouter>
     </AppProvider>
   );
