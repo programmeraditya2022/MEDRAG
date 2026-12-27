@@ -1,3 +1,4 @@
+from pydantic import computed_field
 from typing import Literal
 
 from pydantic import (
@@ -75,3 +76,32 @@ class RAGResponse(BaseModel):
     clinical_use_allowed: Literal[False] = False
 
     development_only: Literal[True] = True
+
+    @computed_field
+    @property
+    def consultation_guidance(self) -> str:
+
+        if self.reason == "emergency":
+            if self.language == "hi":
+                return (
+                    "तुरंत आपातकालीन चिकित्सा सहायता लें। "
+                    "भारत में 112 पर कॉल करें।"
+                )
+
+            return (
+                "Seek emergency medical assistance now. "
+                "In India, call 112."
+            )
+
+        if self.language == "hi":
+            return (
+                "यह सामान्य शैक्षिक जानकारी है। "
+                "व्यक्तिगत चिकित्सा निर्णयों के लिए "
+                "अपने डॉक्टर या फार्मासिस्ट से परामर्श करें।"
+            )
+
+        return (
+            "This is general educational information. "
+            "Consult your doctor or pharmacist for "
+            "personal medical decisions."
+        )
