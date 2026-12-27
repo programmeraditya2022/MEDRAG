@@ -169,3 +169,6 @@ app.include_router(rag_router)
 from app.api.safety import router as safety_router
 
 app.include_router(safety_router)
+
+from app.api.voice import router as voice_router
+app.include_router(voice_router)
