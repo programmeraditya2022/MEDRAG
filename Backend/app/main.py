@@ -149,3 +149,8 @@ app.include_router(reminders_router)
 from app.api.knowledge import router as knowledge_router
 
 app.include_router(knowledge_router)
+
+
+from app.api.retrieval import router as retrieval_router
+
+app.include_router(retrieval_router)
