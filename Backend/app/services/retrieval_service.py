@@ -45,7 +45,37 @@ def model_info():
 
 
 def verified_records(db, language):
-    collection = load_collection()
+    from app.services.knowledge_service import (
+        load_collection_version,
+    )
+
+    versions = set(
+        db.scalars(
+            select(KnowledgeSource.version)
+            .where(KnowledgeSource.active.is_(True))
+            .distinct()
+        ).all()
+    )
+
+    if len(versions) != 1:
+        raise HTTPException(
+            409,
+            "Invalid active knowledge collection",
+        )
+
+    version = next(iter(versions))
+
+    if version == 1:
+        collection = load_collection()
+
+    elif version == 2:
+        collection = load_collection_version(2)
+
+    else:
+        raise HTTPException(
+            409,
+            "Unsupported knowledge collection version",
+        )
 
     expected = {
         source.key: source

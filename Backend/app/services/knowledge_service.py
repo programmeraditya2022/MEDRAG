@@ -329,3 +329,22 @@ def collection_status(db):
         "review_status": reviews,
         "clinical_use_allowed": False,
     }
+
+
+def load_collection_version(version):
+    if version == 1:
+        return load_collection()
+
+    if version == 2:
+        path = ROOT / "knowledge" / "medical_sources_v2.json"
+
+        collection = KnowledgeCollection.model_validate_json(
+            path.read_text(encoding="utf-8-sig")
+        )
+
+        if collection.version != 2:
+            raise ValueError("Invalid collection version")
+
+        return collection
+
+    raise ValueError("Unknown knowledge collection version")
