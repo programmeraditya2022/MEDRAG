@@ -97,3 +97,17 @@ MEDRAG_HANDOFF.*
 # Local source backups
 *_backup.txt
 *.bak
+
+# Phase 12 local AI environment
+.venv-retrieval/
+retrieval_cache/
+*.faiss
+*.npy
+*.npz
+
+# Phase 12 local AI environment
+.venv-retrieval/
+retrieval_cache/
+*.faiss
+*.npy
+*.npz
