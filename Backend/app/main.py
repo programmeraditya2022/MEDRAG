@@ -154,3 +154,8 @@ app.include_router(knowledge_router)
 from app.api.retrieval import router as retrieval_router
 
 app.include_router(retrieval_router)
+
+
+from app.api.llm import router as llm_router
+
+app.include_router(llm_router)
