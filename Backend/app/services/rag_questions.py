@@ -105,7 +105,12 @@ def identify_topic(question, language):
             if normalize_question(candidate) == normalized:
                 return topic
 
-    return None
+    from app.services.phrasing import match_phrase
+
+    return match_phrase(
+        normalized,
+        language,
+    )
 
 
 def available_questions(language):
