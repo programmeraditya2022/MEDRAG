@@ -44,3 +44,10 @@ models_cache/
 # Sensitive medical data
 prescription_uploads/
 ocr_outputs/
+/.venv-voice/
+
+/voice_cache/
+
+/backups/
+
+/data/evaluation/voice_*.json
