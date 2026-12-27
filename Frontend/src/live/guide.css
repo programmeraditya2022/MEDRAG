@@ -1,0 +1,89 @@
+.portal .guided {
+  max-width: 43rem;
+  margin: 0 auto;
+  font-size: 1.13rem;
+}
+.portal .guided .steps {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+  font-size: clamp(0.88rem, 2vw, 1.06rem);
+  font-weight: 650;
+}
+.guided .steps span {
+  border-top: 5px solid var(--line);
+  padding-top: 9px;
+}
+.guided .steps .lit {
+  border-color: var(--green);
+  color: var(--green);
+}
+.portal .guided h2 {
+  font-size: 1.7rem;
+  line-height: 1.3;
+  outline: none;
+}
+.portal .guided h3 {
+  font-size: 1.4rem;
+}
+.portal .guided p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.portal .guided :is(button, .photoPick) {
+  font-size: 1.1rem;
+  min-height: 55px;
+  white-space: normal;
+}
+.portal .guided .photoPick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  border: 2px dashed var(--green);
+  border-radius: 14px;
+  background: var(--pale);
+  padding: 1.4rem;
+  color: var(--green);
+}
+.photoPick:focus-within {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.portal .guided .photoPick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+.guided img {
+  max-height: 230px;
+  width: 100%;
+  object-fit: contain;
+}
+.portal .guided .savedRow,
+.guided .guideCheck {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+}
+.guided .savedRow small {
+  display: block;
+}
+.guided .drug {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--pale);
+  border-inline-start: 4px solid var(--green);
+}
+.guided .guideCheck {
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}

@@ -1,0 +1,627 @@
+.portal {
+  background: var(--sheet);
+  color: var(--ink);
+  min-height: 100dvh;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.portal.contrast {
+  --paper: white;
+  --sheet: white;
+  --pale: #e8f4ee;
+  --ink: #06180e;
+  --green: #014c30;
+  --dim: #122e22;
+  --rule: #42524a;
+}
+.dark .portal.contrast {
+  --paper: black;
+  --sheet: black;
+  --ink: white;
+  --dim: white;
+  --green: #9affe0;
+  --rule: #adc5b7;
+  --pale: #14372c;
+}
+.portal :is(input, textarea, select) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #869d91;
+  border-radius: 8px;
+  min-width: 0;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  min-height: 46px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.portal :is(input, textarea)::placeholder {
+  color: var(--dim);
+}
+.portal input[type="file"] {
+  font-size: 0.95rem;
+}
+.portal input::file-selector-button {
+  background: var(--pale);
+  color: var(--green);
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 0.4rem;
+  margin-right: 0.8rem;
+  cursor: pointer;
+}
+.portal label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.97rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.portal .check {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  min-height: 42px;
+}
+.portal input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  min-height: 21px;
+  flex-shrink: 0;
+  accent-color: var(--forest);
+}
+.portal .stack,
+.portal fieldset,
+.portal .panel {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+.portal fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.portal :is(button, .btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0.66rem 1.05rem;
+  font-weight: 600;
+  font-size: 0.96rem;
+  background: var(--forest);
+  color: white;
+  cursor: pointer;
+}
+.portal :is(.icon, .text, .light) {
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.portal .icon {
+  height: 44px;
+  min-width: 44px;
+  padding: 0.55rem;
+  border-color: transparent;
+  background: none;
+}
+.portal .text {
+  border: none;
+  background: none;
+  justify-self: center;
+}
+.portal .danger {
+  color: var(--danger);
+  border: 1px solid currentColor;
+  background: none;
+}
+.portal button:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+.portal button:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #92bba9;
+}
+.portal button[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: var(--green);
+}
+.portal :is(button, nav a, footer, .notice, .linkrow, .eyebrow) > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+.portal .prefs {
+  position: fixed;
+  top: 12px;
+  right: 2vw;
+  z-index: 6;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  background: var(--paper);
+  border-radius: 10px;
+}
+.portal .welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+.portal .story,
+.portal .signin {
+  padding: 5rem 7vw 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+}
+.portal .story h1 {
+  font: normal clamp(3rem, 5vw, 5.8rem)/1.1 var(--book);
+  letter-spacing: -0.055em;
+}
+.portal .story em {
+  color: var(--green);
+}
+.portal .story .mr-art {
+  max-width: 420px;
+}
+.portal .signin {
+  align-items: center;
+  background: var(--paper);
+}
+.portal .box {
+  width: min(410px, 100%);
+  display: grid;
+  gap: 1.2rem;
+}
+.portal .box h2 {
+  font: normal 2.7rem/1.1 var(--book);
+  letter-spacing: -0.04em;
+}
+.portal .eyebrow,
+.portal .notice,
+.portal footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--dim);
+}
+.portal .notice {
+  padding-bottom: 1.6rem;
+}
+.portal .shell {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+}
+.portal aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 1.3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  border-right: 1px solid var(--rule);
+  overflow: auto;
+  z-index: 10;
+}
+.portal aside .mr-brand {
+  padding-left: 0.75rem;
+}
+.portal aside nav {
+  display: grid;
+  gap: 4px;
+}
+.portal nav a {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  color: var(--dim);
+  font-weight: 500;
+  min-height: 46px;
+}
+.portal nav a:hover {
+  background: var(--sheet);
+}
+.portal aside button {
+  margin-top: auto;
+}
+.portal .desk > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  min-height: 69px;
+  padding: 0 3vw;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.portal .desk > header h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.portal .menu,
+.portal .shade {
+  display: none;
+}
+.portal main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 1.35rem 3vw;
+  min-height: 80vh;
+}
+.portal .grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+.portal .panel {
+  background: var(--paper);
+  padding: clamp(1rem, 2vw, 1.8rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.portal .panel .panel {
+  border: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+.portal .panel h2 {
+  font: normal 1.65rem/1.2 var(--book);
+  letter-spacing: -0.035em;
+}
+.portal .panel h3 {
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+.portal .line,
+.portal .chips {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.portal .chips {
+  justify-content: flex-start;
+}
+.portal .line > * {
+  max-width: 100%;
+}
+.portal .record {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.portal p,
+.portal small {
+  color: var(--dim);
+}
+.portal .answer {
+  font-size: 1.16rem;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.portal .result,
+.portal [role="alert"] {
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--pale);
+  overflow-wrap: anywhere;
+}
+.portal [role="alert"] {
+  color: var(--danger);
+  border-left: 4px solid currentColor;
+  background: var(--paper);
+}
+.portal details {
+  min-width: 0;
+}
+.portal summary {
+  color: var(--green);
+  cursor: pointer;
+  padding: 0.65rem 0;
+  font-weight: 600;
+}
+.portal details[open] form {
+  margin: 0.75rem 0;
+}
+.portal dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0;
+}
+.portal dt {
+  font-size: 0.91rem;
+  color: var(--dim);
+  flex: 1 1 7rem;
+}
+.portal dd {
+  flex: 2 1 10rem;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.portal dd dl {
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--rule);
+}
+.portal .ocr {
+  white-space: pre-wrap;
+  max-height: 17rem;
+  overflow: auto;
+}
+.portal .panel a,
+.portal footer a,
+.portal .mr-day > a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.portal audio {
+  width: 100%;
+}
+.portal .mr-journal .panel {
+  margin-top: 1.5rem;
+}
+.portal .mr-day .empty {
+  padding: 2rem 0;
+}
+.portal .mr-event {
+  grid-template-columns: 5.5rem 1.5rem minmax(0, 1fr);
+}
+.portal .mr-event:not(:last-child):after {
+  left: calc(7.25rem - 1px);
+}
+.portal .mr-event:last-of-type:after {
+  display: none;
+}
+.portal .mr-day > a {
+  margin-top: 1rem;
+}
+.portal footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  padding: 1.4rem 0;
+}
+.portal .linkrow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.portal .linkrow small {
+  display: block;
+}
+.portal .linkrow > svg {
+  margin-left: auto;
+}
+@media (max-width: 1050px) {
+  .portal .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal aside {
+    position: fixed;
+    left: 0;
+    width: min(305px, 82vw);
+    display: none;
+  }
+  .portal aside.opened {
+    display: flex;
+  }
+  .portal .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #10251ba6;
+    z-index: 9;
+    border-radius: 0;
+  }
+  .portal .menu {
+    display: inline-flex;
+  }
+}
+@media (max-width: 760px) {
+  .portal .welcome,
+  .portal .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal .welcome {
+    display: block;
+  }
+  .portal .story {
+    padding: 1.4rem 5vw;
+  }
+  .portal .story > div,
+  .portal .story .mr-art {
+    display: none;
+  }
+  .portal .signin {
+    padding: 2rem 5vw;
+  }
+  .portal .prefs {
+    gap: 0;
+    top: 10px;
+    right: 8px;
+  }
+  .portal .prefs .icon {
+    min-width: 37px;
+    padding: 0.4rem;
+  }
+  .portal .prefs .light {
+    padding: 0.5rem;
+  }
+  .portal main {
+    padding: 1rem 4vw;
+  }
+  .portal .desk > header {
+    padding-left: 2vw;
+    gap: 4px;
+  }
+  .portal .desk > header h2 {
+    max-width: calc(100vw - 270px);
+    font-size: 1rem;
+  }
+  .portal .mr-event {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+  .portal .mr-event:not(:last-child):after {
+    left: calc(0.75rem - 1px);
+  }
+  .portal .notice {
+    font-size: 0.84rem;
+    padding-bottom: 1rem;
+  }
+}
+@media (max-width: 440px) {
+  .portal .story {
+    padding: 1rem;
+    min-height: 69px;
+    background: var(--paper);
+  }
+  .portal .story .mr-brand {
+    font-size: 1.38rem;
+  }
+  .portal .desk > header h2 {
+    font-size: 0.86rem;
+  }
+  .portal .mr-event h3 {
+    width: auto;
+  }
+}
+@media (max-width: 365px) {
+  .portal .story .mr-brand span {
+    display: none;
+  }
+  .portal .desk > header h2 {
+    max-width: 5rem;
+  }
+}
+.portal .mr-ask p {
+  color: #e7f2e8;
+}
+.portal .translated-file {
+  position: relative;
+}
+.portal .translated-file span {
+  display: block;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--green);
+  min-height: 48px;
+}
+.portal .translated-file input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.portal .translated-file:focus-within span {
+  outline: 3px solid currentColor;
+}
+html:lang(hi) .portal,
+html:lang(hi) .mr-public {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+  line-height: 1.65;
+}
+html:lang(hi)
+  :is(.portal, .mr-public)
+  :is(h1, h2, h3, p, button, label, summary, a, select) {
+  letter-spacing: normal;
+  line-height: 1.55;
+  font-family: inherit;
+}
+html:lang(hi) .portal :is(input, select, button) {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+html:lang(hi) .mr-lead h1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+html:lang(hi) .portal .panel h2 {
+  font-size: 1.5rem;
+}
+html:lang(hi) .portal .panel label {
+  font-size: 1.05rem;
+}
+.mr-public .mr-lang {
+  font: inherit;
+  min-width: 55px;
+}
+@media (max-width: 520px) {
+  .mr-public header {
+    height: auto;
+    min-height: 74px;
+    padding-block: 8px;
+    gap: 6px;
+  }
+  .mr-public .mr-brand {
+    font-size: 1.26rem;
+  }
+  .mr-public nav .mr-quiet {
+    padding: 6px;
+  }
+  .mr-public nav {
+    margin-left: auto;
+  }
+}
+
+/* Phase 17 reminder button accessibility */
+a.btn[href^="#reminders/"] {
+    background-color: #115844 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a.btn[href^="#reminders/"]:hover {
+    background-color: #0b4031 !important;
+}
+
+a.btn[href^="#reminders/"]:focus-visible {
+    outline: 3px solid #d69e2e;
+    outline-offset: 4px;
+}
+
+
+/* Phase 17 reminder button accessibility */
+a.btn[href^="#reminders/"] {
+    background-color: #115844 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a.btn[href^="#reminders/"]:hover {
+    background-color: #0b4031 !important;
+}
+
+a.btn[href^="#reminders/"]:focus-visible {
+    outline: 3px solid #d69e2e;
+    outline-offset: 4px;
+}
+

@@ -135,7 +135,19 @@ def profile(
     patient=Depends(owner),
     db: Session = Depends(get_db),
 ):
-    return owned(db, patient, pid)
+    record = owned(db, patient, pid)
+
+    allowed = (
+        record.state == "confirmed"
+        and bool(record.details)
+        and not blocked(db, record)
+    )
+
+    return OwnerView.model_validate(
+        record, from_attributes=True
+    ).model_copy(
+        update={"scheduling_allowed": allowed}
+    )
 
 
 @router.post(

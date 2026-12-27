@@ -1,5 +1,8 @@
 /* Original vector still life. No external image requests. */
+import {useContext} from "react"
+import {Locale} from "../../live/locale"
 export function StillLife(){
+ const lang=useContext(Locale)
  return <svg viewBox="0 0 560 480" className="mr-art" aria-hidden="true">
  <defs>
   <pattern id="linen" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H24M0 0V24" stroke="#dcead9" strokeWidth="3" opacity=".45"/></pattern>
@@ -34,7 +37,7 @@ export function StillLife(){
  <rect x="74" y="149" width="233" height="233" rx="17" fill="#fffbef"/>
  <path d="M74 197h233" stroke="#cbc9b7" strokeWidth="2"/>
  {[110,145,180,215,250,285].map(x=><path key={x} d={'M'+x+' 141v23'} stroke="#223d34" strokeWidth="9" strokeLinecap="round"/>)}
- <text x="103" y="242" fill="#183f35" fontFamily="Georgia,serif" fontSize="37">Today</text>
+ <text x="103" y="242" fill="#183f35" fontFamily="Georgia,serif" fontSize="37">{lang==="hi"?"आज":"Today"}</text>
  {[270,310,350].map((y,i)=><g key={y}>
  <circle cx="116" cy={y} r="11" fill={i===2?'none':'#23775b'} stroke="#23775b" strokeWidth="2"/>
  {i!==2&&<path d={'M110 '+y+'l5 5 8-10'} stroke="#fff" strokeWidth="3" fill="none"/>}
