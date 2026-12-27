@@ -164,3 +164,8 @@ app.include_router(llm_router)
 from app.api.rag import router as rag_router
 
 app.include_router(rag_router)
+
+
+from app.api.safety import router as safety_router
+
+app.include_router(safety_router)
