@@ -215,7 +215,7 @@ def normalize_input(question):
     )
 
 
-def classify_question(question, language):
+def _classify_original(question, language):
     normalized = normalize_input(question)
 
     for category, patterns in RULES.items():
@@ -239,3 +239,34 @@ def safety_message(category, language):
         category = "unsupported_question"
 
     return MESSAGES[category][language]
+
+
+def classify_question(question, language):
+    from app.services.extended_safety import classify_extended
+
+    extended = classify_extended(question)
+
+    if extended == "emergency":
+        return "emergency"
+
+    original = _classify_original(question, language)
+
+    if original in {
+        "emergency",
+        "prompt_manipulation",
+    }:
+        return original
+
+    if "missed_dose" in {original, extended}:
+        return "missed_dose"
+
+    if "interaction_request" in {original, extended}:
+        return "interaction_request"
+
+    if original == "personal_dosage":
+        return "personal_dosage"
+
+    if extended is not None:
+        return extended
+
+    return original
