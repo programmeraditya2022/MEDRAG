@@ -159,3 +159,8 @@ app.include_router(retrieval_router)
 from app.api.llm import router as llm_router
 
 app.include_router(llm_router)
+
+
+from app.api.rag import router as rag_router
+
+app.include_router(rag_router)
