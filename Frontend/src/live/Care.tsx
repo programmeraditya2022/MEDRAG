@@ -469,7 +469,44 @@ export function Tools() {
   const { lang } = useSettings();
   return (
     <div className="stack">
-      <Panel title="Local services">
+
+      <section className="panel">
+        <h2>
+          {lang === "hi"
+            ? "PMBI दवा सूची का मूल्यांकन"
+            : "PMBI catalogue evaluation"}
+        </h2>
+
+        <p>
+          {lang === "hi"
+            ? "शोध के लिए प्रारंभिक परिणाम"
+            : "Preliminary research results"}
+        </p>
+
+        <div className="stack">
+          {[
+            ["Staged products","अस्थायी सूची के उत्पाद","529"],
+            ["Eligible products","पात्र उत्पाद","528"],
+            ["Generic names","जेनेरिक नाम","304"],
+            ["Ingredient matches","घटक मिलान","7/12 (58.33%)"],
+            ["Exact component matches","सटीक घटक मिलान","6/12 (50%)"],
+            ["Precision hold","दशमलव सटीकता की समीक्षा","1"]
+          ].map(([en,hi,value]) => (
+            <div className="line" key={en}>
+              <span>{lang === "hi" ? hi : en}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+
+        <p>
+          {lang === "hi"
+            ? "डेमो डेटा पर आधारित परिणाम। चिकित्सा उपयोग के लिए सत्यापित नहीं।"
+            : "Based on demo comparisons. Products remain unverified for clinical use."}
+        </p>
+      </section>
+
+<Panel title="Local services">
         <div className="grid2">
           {[
             "/",
