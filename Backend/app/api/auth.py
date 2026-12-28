@@ -1,3 +1,5 @@
+from fastapi import Request, Response
+from app.core.auth_limit import protect
 from fastapi import (
     APIRouter,
     Depends,
@@ -38,10 +40,12 @@ router = APIRouter(
     status_code=status.HTTP_201_CREATED
 )
 def register(
+    request: Request, response: Response,
     user_data: UserRegister,
     db: Session = Depends(get_db)
 ):
 
+    protect(request, response)
     return register_user(db, user_data)
 
 
@@ -50,10 +54,12 @@ def register(
     response_model=TokenResponse
 )
 def login(
+    request: Request, response: Response,
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
 
+    protect(request, response, form_data.username)
     user = authenticate_user(
         db,
         form_data.username,

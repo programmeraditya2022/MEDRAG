@@ -70,8 +70,10 @@ def get_owned_patient(
 
     return patient
 
+from app.core.protection import ocr_slot
+
 @router.post(
-    "/upload",
+    "/upload", dependencies=[Depends(ocr_slot)],
     response_model=PrescriptionResponse,
     status_code=201
 )

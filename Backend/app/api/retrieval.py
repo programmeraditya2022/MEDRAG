@@ -55,7 +55,9 @@ def retrieval_status(
     }
 
 
-@router.post("/search")
+from app.core.protection import search_slot
+
+@router.post("/search", dependencies=[Depends(search_slot)])
 def retrieve(
     body: RetrievalQuery,
     db: Session = Depends(get_db),

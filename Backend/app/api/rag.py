@@ -46,8 +46,10 @@ def questions(
     }
 
 
+from app.core.protection import search_slot
+
 @router.post(
-    "/ask",
+    "/ask", dependencies=[Depends(search_slot)],
     response_model=RAGResponse,
 )
 def ask(

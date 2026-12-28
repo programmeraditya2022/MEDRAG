@@ -59,6 +59,12 @@ app = FastAPI(
 )
 
 
+from app.core.body_limit import BodyLimit
+
+app.add_middleware(BodyLimit)
+from app.core.protection import install
+install(app)
+
 app.include_router(auth_router)
 
 app.include_router(patient_router)

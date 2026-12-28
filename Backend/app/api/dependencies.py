@@ -47,7 +47,14 @@ def get_current_user(
 
             raise credentials_exception
 
-        user_id = int(payload["sub"])
+        sub = payload["sub"]
+        if not isinstance(sub, str) or not (1 <= len(sub) <= 10):
+            raise credentials_exception
+        if not sub.isascii() or not sub.isdecimal() or sub.startswith("0"):
+            raise credentials_exception
+        user_id = int(sub)
+        if user_id > 2147483647:
+            raise credentials_exception
 
     except (
         jwt.InvalidTokenError,

@@ -91,8 +91,10 @@ def get_package_version(package_name):
         return "unknown"
 
 
+from app.core.protection import ocr_slot
+
 @router.post(
-    "/upload",
+    "/upload", dependencies=[Depends(ocr_slot)],
     response_model=PackagingScanResponse,
     status_code=201,
 )
