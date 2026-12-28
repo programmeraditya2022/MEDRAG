@@ -199,7 +199,7 @@ def answer_question(db, body: RAGQuestion):
         RetrievalQuery(
             query=body.question,
             language=body.language,
-            top_k=TOP_K,
+            top_k=7 if body.language == "hi" else TOP_K,
         ),
     )
 
