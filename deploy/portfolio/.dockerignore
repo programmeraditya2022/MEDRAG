@@ -1,0 +1,7 @@
+*
+!site/
+!site/index.html
+!site/app.js
+!site/ui.css
+!site/*.svg
+!default.conf

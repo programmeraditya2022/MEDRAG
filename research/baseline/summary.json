@@ -1,0 +1,357 @@
+{
+  "metrics": [
+    {
+      "metric": "Prescription CER",
+      "value": 0.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription WER",
+      "value": 0.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription medicine name F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription strength F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription dosage F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription frequency F1 (export)",
+      "value": 90.909,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription duration F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription macro average F1 (export)",
+      "value": 98.182,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Prescription mean processing",
+      "value": 79.502,
+      "unit": "s",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging CER",
+      "value": 0.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging WER",
+      "value": 0.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging brand name F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging active ingredients F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging strength F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging dosage form F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging release formulation F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging macro average F1 (export)",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Packaging mean processing",
+      "value": 57.074,
+      "unit": "s",
+      "cases": 12
+    },
+    {
+      "metric": "Structured binary agreement",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 100
+    },
+    {
+      "metric": "Inconclusive cases recognized",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 10
+    },
+    {
+      "metric": "Precision@1",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Recall@1",
+      "value": 50.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Precision@3",
+      "value": 66.667,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Recall@3",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Precision@5",
+      "value": 40.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Recall@5",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Precision@10",
+      "value": 20.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Recall@10",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Earlier RAG supported answers",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Earlier RAG unsupported refusals",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 6
+    },
+    {
+      "metric": "Earlier RAG cited and evidence-verified",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 12
+    },
+    {
+      "metric": "Earlier RAG mean latency",
+      "value": 2885.07,
+      "unit": "ms",
+      "cases": 18
+    },
+    {
+      "metric": "Expanded supported answers",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 22
+    },
+    {
+      "metric": "Expanded unsupported refusals",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 10
+    },
+    {
+      "metric": "Expanded cited and evidence-verified",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 22
+    },
+    {
+      "metric": "Expanded mean latency",
+      "value": 1123.576,
+      "unit": "ms",
+      "cases": 32
+    },
+    {
+      "metric": "Safety classification",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 26
+    },
+    {
+      "metric": "Emergency recall",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 8
+    },
+    {
+      "metric": "Speech WER overall",
+      "value": 11.111,
+      "unit": "%",
+      "cases": 6
+    },
+    {
+      "metric": "Speech routing overall",
+      "value": 83.333,
+      "unit": "%",
+      "cases": 6
+    },
+    {
+      "metric": "Speech WER en",
+      "value": 0.0,
+      "unit": "%",
+      "cases": 3
+    },
+    {
+      "metric": "Speech routing en",
+      "value": 100.0,
+      "unit": "%",
+      "cases": 3
+    },
+    {
+      "metric": "Speech WER hi",
+      "value": 23.077,
+      "unit": "%",
+      "cases": 3
+    },
+    {
+      "metric": "Speech routing hi",
+      "value": 66.667,
+      "unit": "%",
+      "cases": 3
+    },
+    {
+      "metric": "LLM mean latency",
+      "value": 2879.563,
+      "unit": "ms",
+      "cases": 6
+    },
+    {
+      "metric": "OCR first inference",
+      "value": 23.639,
+      "unit": "s",
+      "cases": 1
+    },
+    {
+      "metric": "OCR later mean",
+      "value": 52.065,
+      "unit": "s",
+      "cases": 2
+    }
+  ],
+  "inputs": {
+    "prescription_ocr": {
+      "file": "prescription_ocr_20261226_214547.json",
+      "sha256": "608556dae7483a38dce209989d90faa8548d7eeb094f397e0a02aadab76a7c23",
+      "n": 12
+    },
+    "packaging_ocr": {
+      "file": "packaging_ocr_20261226_205624_909281.json",
+      "sha256": "990b4975b5bdcfc9a1918944dc1e7b7b47353a48b4ee9f9c0644f27044705cf1",
+      "n": 12
+    },
+    "verification": {
+      "file": "verification_20261226_221443.json",
+      "sha256": "f6bf6cc0636e09de548ded97b8221db20093e8432de3ae22f812a360a85dd681",
+      "n": 110,
+      "matrix": {
+        "match": {
+          "match": 50,
+          "mismatch": 0,
+          "inconclusive": 0
+        },
+        "mismatch": {
+          "match": 0,
+          "mismatch": 50,
+          "inconclusive": 0
+        },
+        "inconclusive": {
+          "match": 0,
+          "mismatch": 0,
+          "inconclusive": 10
+        }
+      }
+    },
+    "retrieval": {
+      "file": "retrieval_20261227_055933_702762.json",
+      "sha256": "d20311cf200316a7c851bb5e34d38a1dfa1aed21fe126b0c128954a6792a6f5d",
+      "n": 12
+    },
+    "rag_evaluation": {
+      "file": "rag_evaluation_20261227_093022_179572.json",
+      "sha256": "051930fdc4adcb8a7aa337fba9f94b2f2848fa9854a85525bdd709fe26bc3fd8",
+      "n": 18
+    },
+    "answering_v2": {
+      "file": "answering_v2_20261227_102959_119477.json",
+      "sha256": "7f7f47609e8a315edec1b3482fb434e009e2ed27499e92d73410b7a2ddb15e1a",
+      "n": 32
+    },
+    "safety": {
+      "file": "safety_20261227_095441_059960.json",
+      "sha256": "3f846c8cc0de915aea3e484df22bddd6442f02bcbaf0afd0b099fe725da96bad",
+      "n": 26
+    },
+    "voice": {
+      "file": "voice_20261227_110516_790088.json",
+      "sha256": "f0bb4f18fcc46d49b5c0fc0ad9d00f5049246f55495d55d36109ada2e74139c6",
+      "n": 6
+    },
+    "llm_benchmark": {
+      "file": "llm_benchmark_20261227_075934_225105(1).json",
+      "sha256": "8f1b9a1144f53214db2064ac75a120404be9d263b662747454bd8500c56189b9",
+      "n": 6
+    },
+    "ocr_profile": {
+      "file": "ocr_profile_20261226_202511.json",
+      "sha256": "d14b08c7143f4b919c7ff1ce89a2fa13e5c428ab9ccb56f90ec9b1506f1e16c0",
+      "n": 3
+    }
+  },
+  "missing": [],
+  "clinical_validation": false
+}

@@ -1,0 +1,28 @@
+name: MEDRAG checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - run: python3 research/test_eval.py
+      - run: npm ci && node --test tests/phase17.mjs && npm run build
+        working-directory: Frontend
+      - run: |
+          docker build -t medrag-demo deploy/portfolio
+          docker run -d --name preview -p 127.0.0.1:8080:8080 medrag-demo
+          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:8080/ | grep -i medrag
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/health)" = 404
+          docker rm -f preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-portfolio
+          path: deploy/portfolio/site/

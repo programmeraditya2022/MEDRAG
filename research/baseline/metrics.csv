@@ -1,0 +1,48 @@
+metric,value,unit,cases
+Prescription CER,0.0,%,12
+Prescription WER,0.0,%,12
+Prescription medicine name F1 (export),100.0,%,12
+Prescription strength F1 (export),100.0,%,12
+Prescription dosage F1 (export),100.0,%,12
+Prescription frequency F1 (export),90.909,%,12
+Prescription duration F1 (export),100.0,%,12
+Prescription macro average F1 (export),98.182,%,12
+Prescription mean processing,79.502,s,12
+Packaging CER,0.0,%,12
+Packaging WER,0.0,%,12
+Packaging brand name F1 (export),100.0,%,12
+Packaging active ingredients F1 (export),100.0,%,12
+Packaging strength F1 (export),100.0,%,12
+Packaging dosage form F1 (export),100.0,%,12
+Packaging release formulation F1 (export),100.0,%,12
+Packaging macro average F1 (export),100.0,%,12
+Packaging mean processing,57.074,s,12
+Structured binary agreement,100.0,%,100
+Inconclusive cases recognized,100.0,%,10
+Precision@1,100.0,%,12
+Recall@1,50.0,%,12
+Precision@3,66.667,%,12
+Recall@3,100.0,%,12
+Precision@5,40.0,%,12
+Recall@5,100.0,%,12
+Precision@10,20.0,%,12
+Recall@10,100.0,%,12
+Earlier RAG supported answers,100.0,%,12
+Earlier RAG unsupported refusals,100.0,%,6
+Earlier RAG cited and evidence-verified,100.0,%,12
+Earlier RAG mean latency,2885.07,ms,18
+Expanded supported answers,100.0,%,22
+Expanded unsupported refusals,100.0,%,10
+Expanded cited and evidence-verified,100.0,%,22
+Expanded mean latency,1123.576,ms,32
+Safety classification,100.0,%,26
+Emergency recall,100.0,%,8
+Speech WER overall,11.111,%,6
+Speech routing overall,83.333,%,6
+Speech WER en,0.0,%,3
+Speech routing en,100.0,%,3
+Speech WER hi,23.077,%,3
+Speech routing hi,66.667,%,3
+LLM mean latency,2879.563,ms,6
+OCR first inference,23.639,s,1
+OCR later mean,52.065,s,2
