@@ -19,9 +19,18 @@ jobs:
       - run: |
           docker build -t medrag-demo deploy/portfolio
           docker run -d --name preview -p 127.0.0.1:8080:8080 medrag-demo
-          curl --retry 6 --retry-connrefused -fsS http://127.0.0.1:8080/ | grep -i medrag
+          trap 'docker logs preview || true; docker rm -f preview || true' EXIT
+          ready=0
+          for i in {1..30}; do
+            if curl -fsS --max-time 5 http://127.0.0.1:8080/ | grep -qi medrag; then
+              ready=1
+              echo "MEDRAG Docker verification passed"
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" = 1
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/health)" = 404
-          docker rm -f preview
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-portfolio
