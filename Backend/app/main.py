@@ -72,6 +72,8 @@ app.include_router(patient_router)
 app.include_router(caregiver_router)
 
 app.include_router(medicine_router)
+from app.api.pmbi import router as pmbi_router
+app.include_router(pmbi_router)
 
 app.include_router(prescription_router)
 

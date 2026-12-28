@@ -422,11 +422,66 @@ export function Family() {
     </div>
   );
 }
+function PmbiLookup() {
+  const hi = useSettings().lang === "hi";
+  const [data, setData] = useState<any>();
+
+  return (
+    <Panel title={hi ? "PMBI ?????? ????" : "PMBI reference catalogue"}>
+      <p>
+        {hi
+          ? "????????? ????? ???? ??? ?? ????"
+          : "Unverified entries for research only. These cannot confirm a prescription."}
+      </p>
+
+      <Action
+        label={hi ? "?????" : "Search PMBI"}
+        show={false}
+        submit={(f: any) => {
+          setData(undefined);
+          return api(
+            "medicines/reference/pmbi?q=" +
+            encodeURIComponent(f.term.trim())
+          );
+        }}
+        after={setData}
+      >
+        <Field
+          name="term"
+          label={hi
+            ? "????????? ??? ?? PMBI ???"
+            : "English name or PMBI code"}
+        />
+      </Action>
+
+      {data && (
+        <p role="status">
+          {data.items.length} / {data.matches}
+          {" "}
+          {hi ? "??????" : "matches"}
+        </p>
+      )}
+
+      {data?.items.map((r: any) => (
+        <div className="record" key={r.code}>
+          <strong>{r.description}</strong>
+          <p>
+            PMBI #{r.code} ? {r.unit} ?
+            {" "}
+            {hi ? "?????" : "Page"} {r.page}
+          </p>
+        </div>
+      ))}
+    </Panel>
+  );
+}
+
 export function Catalogue() {
   const ui = useUI();
   const [rows, set] = useState<any[]>();
   return (
     <div className="stack">
+      <PmbiLookup />
       <Panel title="Find a medicine">
         <Action
           label="Search"
