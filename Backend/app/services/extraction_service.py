@@ -16,7 +16,7 @@ from app.utils.medication_normalization import (
 )
 
 
-EXTRACTOR_VERSION = "medrag-rules-v1.1"
+EXTRACTOR_VERSION = "medrag-rules-v1.2"
 
 FIELD_NAMES = (
     "medicine_name",
@@ -92,7 +92,7 @@ HEADER_RE = re.compile(
 )
 
 INSTRUCTION_RE = re.compile(
-    r"^(?:strength|dose|dosage|frequency|"
+    r"^(?:timing|strength|dose|dosage|frequency|"
     r"duration|route|form|release|take|once|twice|"
     r"daily|every|at bedtime|for|as needed|"
     r"stop|hold|avoid)\b|^\d",
@@ -566,6 +566,62 @@ def add_issue(item, issue):
         item["issues"].append(issue)
 
 
+
+def explicit_times(text):
+
+    raw = re.sub(
+        r"^timing\s*:\s*", "",
+        text.strip(), flags=re.I
+    )
+
+    parts = re.split(
+        r"\s*[,;]\s*|\s+and\s+",
+        raw, flags=re.I
+    )
+
+    if len(parts) > 6:
+        return None
+
+    times = []
+    formats = set()
+
+    for part in parts:
+
+        m = re.fullmatch(
+            r"([0-9]{1,2}):([0-5][0-9])\s*(am|pm)?",
+            part, re.I
+        )
+
+        if not m:
+            return None
+
+        h = int(m[1])
+
+        if m[3]:
+            formats.add("12h")
+
+            if not 1 <= h <= 12:
+                return None
+
+            h = h % 12 + 12 * (m[3].lower() == "pm")
+
+        else:
+            formats.add("24h")
+
+            if h > 23 or len(m[1]) != 2:
+                return None
+
+        times.append(f"{h:02d}:{m[2]}")
+
+    if len(formats) != 1:
+        return None
+
+    if len(set(times)) != len(times):
+        return None
+
+    return ", ".join(times)
+
+
 def parse_attributes(item, row, product_line=False):
 
     text = row["text"]
@@ -588,6 +644,30 @@ def parse_attributes(item, row, product_line=False):
 
     if CAUTION_RE.search(text):
         add_issue(item, "cautionary_text_requires_review")
+        return
+
+
+    if re.match(
+        r"^timing\s*:|^[0-9]{1,2}:",
+        text, re.I
+    ):
+        value = explicit_times(text)
+
+        if (
+            value
+            and score is not None
+            and 0.85 <= score <= 1
+            and row["bbox"] is not None
+            and not row["layout_ambiguous"]
+        ):
+            add_observation(
+                item, "timing", value, row
+            )
+        else:
+            add_issue(
+                item, "timing_requires_review"
+            )
+
         return
 
     # Strength is extracted only from a candidate
